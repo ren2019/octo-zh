@@ -125,15 +125,12 @@ function renderSections(markdown, page) {
   return sections;
 }
 function addPair(zhHTML, enNode) {
-  const row = document.createElement('section'); row.className = 'pair';
+  const row = document.createElement('div'); row.className = 'pair';
   const cn = document.createElement('div'), en = document.createElement('div');
   cn.className = 'pane target'; cn.lang = 'zh-CN';
   en.className = 'pane source'; en.lang = 'en';
-  const cnLabel = document.createElement('span'), enLabel = document.createElement('span');
-  cnLabel.className = enLabel.className = 'label';
-  cnLabel.textContent = '中文 · 译文'; enLabel.textContent = 'English · 原文';
-  cn.append(cnLabel); cn.insertAdjacentHTML('beforeend', zhHTML);
-  en.append(enLabel); en.appendChild(enNode ? enNode.cloneNode(true) : document.createTextNode('（本节无对应英文原文）'));
+  cn.innerHTML = zhHTML;
+  if (enNode) en.appendChild(enNode.cloneNode(true));
   row.append(cn, en); body.append(row);
   const heading = enNode && enNode.querySelector ? enNode.querySelector('h1,h2,h3,h4,h5,h6') : null;
   if (heading) {

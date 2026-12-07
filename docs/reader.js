@@ -1,7 +1,6 @@
 'use strict';
 const $ = s => document.querySelector(s);
 const { sha, pages } = window.OCTO_CATALOG;
-const raw = 'https://raw.githubusercontent.com/JeffSteinbok/octo-docs/' + sha + '/docs/';
 const origin = 'https://octo.steinbok.net';
 const md = window.markdownit({ html: true });
 const body = $('#body'), status = $('#status');
@@ -101,10 +100,7 @@ function clean(html, page) {
     } catch { a.removeAttribute('href'); }
   }
   for (const img of dom.querySelectorAll('img')) {
-    const src = img.getAttribute('src');
-    if (src) { try { img.src = new URL(src, live(page)).href; } catch { } }
     img.setAttribute('loading', 'lazy');
-    img.setAttribute('referrerpolicy', 'no-referrer');
   }
   return dom;
 }
@@ -175,9 +171,7 @@ async function renderMermaid() {
 }
 async function loadEN(id) {
   if (enCache.has(id)) return enCache.get(id);
-  const url = id === 'index'
-    ? 'https://raw.githubusercontent.com/JeffSteinbok/octo-docs/' + sha + '/README.md'
-    : raw + id + '.md';
+  const url = './en/' + id + '.md';
   const response = await fetch(url, { credentials: 'omit', referrerPolicy: 'no-referrer' });
   if (!response.ok) throw Error('upstream unavailable');
   const markdown = await response.text();

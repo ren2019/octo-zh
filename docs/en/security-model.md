@@ -1,0 +1,157 @@
+---
+layout: default
+title: Security Model
+parent: Engineering Harness
+nav_order: 2
+---
+
+# Security model
+
+## Cross-agent messaging
+
+| Sending agent | Allowed peer agents |
+|---|---|
+| main | family, group, partner and couple |
+| partner | main and couple |
+| couple | main and partner |
+| family | main |
+| group | main |
+| root | coding |
+| All other agents | None |
+
+OpenClaw enforces each outgoing list using `agents.entries.<id>.tools.agentToAgent.send`. An explicit empty list denies ordinary peer sends. Both agents must also be in `tools.agentToAgent.allow`, which includes main, family, group, root, coding, partner and couple.
+
+With `tools.sessions.visibility: tree`, the caller can see its own session and its owned children. An agent's primary session can also see its other same-agent sessions. Ordinary peer history, listing, search and status are restricted. A send grant gives no access to the recipient's transcript. Owned subagent access follows OpenClaw's tree rules, and spawning has its own `subagents.allowAgents` policy.
+
+The Agent Relay Target Pin checks family and group `sessions_send` calls before execution. Both agents must use the configured owner’s direct iMessage session key and start approvals with `[APPROVAL REQUEST]`. Family may also use `Message from ` for relays. Both agents may omit `mode` or use `followup`, with watching disabled. The owner approves the request separately.
+
+Main's heartbeat checks its own sessions and uses Gateway-provided Ops facts for system status. Root handles deeper operational checks.
+
+Main and partner relays use pinned direct iMessage sessions. Both agents keep tree
+visibility, which prevents the relay from granting transcript history or listing
+access. Relayed messages do not authorize owner actions. Calendar sharing follows
+agent instructions. Private events contribute only a busy interval. An ICS event
+without `CLASS` defaults to `PUBLIC`. An unrecognized ICS class is treated as
+private. Microsoft calendar events use their own sensitivity field. Missing or
+unrecognized Microsoft sensitivity yields only a busy interval when shared.
+Calendar changes require direct consent from the calendar owner.
+[RFC 5545 access classification](https://www.rfc-editor.org/rfc/rfc5545.html#section-3.8.1.3)
+
+The couple agent is scoped to the two-person group. An inbound gate checks the
+current participants and sender before dispatch. For unnamed groups, the pinned
+conversation ID can establish the group route when the hook's group flag is
+false. It has its own workspace
+and memory. Its sends target only the personal assistants’ pinned direct chats.
+Their replies to the couple agent target only the pinned group. Dedicated
+read-only tools let the two personal agents list and read family and couple
+conversations. The tools exclude private agent stores and incognito sessions.
+Native tree visibility continues to protect personal conversations.
+
+## Family calendar writes
+
+The Family Approval Gate blocks direct Outlook calendar writes in family sessions. The family tool allowlist omits the write tools, and the default Outlook account's Family calendar grants writes to main. Calendar reads still go through their existing access rules. Family proposes the exact change to main, and main presents it on the owner-bound request-ID card. Main's instructions govern matching the approved change to the eventual tool call. The hook does not verify main's tool parameters against the card. Outlook's account-level opt-in for deletion and cancellation still applies.
+
+The Family Request Gate logs advisory verdicts in shadow mode. Its current calendar classification is `handle` and may disagree with the approval route for writes.
+
+## Orca-Octo handoffs
+
+See [Robots](harness/robots#guarded-handoff) for how the live handoff works in each direction.
+
+Dedicated Orca-Octo handoff sessions apply the handoff policy before ordinary
+workspace workflows. The relay allows Octo issue lookups, current session
+status and eligible tracked documentation. Automation lookups remain available
+on the guarded main rollback route. It blocks
+commands, writes, ordinary messages and peer session sends. Replies back to
+Orca use the pinned recipient and are limited to status updates and questions.
+The owner approves changes through the usual owner channel.
+
+## Agent tool defaults
+
+New agents inherit `tools.exec.mode: deny` and `tools.fs.workspaceOnly: true`. The exec mode prevents command execution. Tool lists and profiles control which tools are exposed, including `process`. OpenClaw 2026.11.10’s multi-user audit heuristic lists tool exposure by profile and allow/deny policy, so it still lists the `exec` tool when exec mode denies commands. Give each new agent its own workspace and an explicit tool profile or allowlist.
+
+Existing agents declare their own exec mode and filesystem setting. Their tool allowlists, denies and profiles retain their existing behavior. Main, root and coding retain their existing OpenClaw profile selection with the profile field unset.
+
+| Agents | Configured exec mode |
+|---|---|
+| main | `allowlist` |
+| root, coding | `full` |
+| external, family, finance, group, hass-hooks, hassonic, mail, mail-reader, partner, partner-mail, couple, relay | `deny` |
+
+The `root` and `coding` agents have no direct Discord routes. A Discord account allowlist identifies the account without proving which device sent the message. With full shell access, an account takeover could otherwise give an attacker shell access. Jeff uses the paired OpenClaw iOS app or the authenticated local CLI to reach `root`.
+
+Main uses automation and session tools for status and limits shell calls to
+documented allowlisted commands. Finance uses its Monarch and workspace tools
+directly. Code Mode can report a failure under `exec` even when the failing call
+was to a non-shell tool.
+
+## Partner agent
+
+The partner agent uses workspace-only file tools and a separate mailbox account.
+It can use shared household Home Assistant tools. Its instructions ask for chat
+confirmation before lock, garage or alarm actions. Hass Guard logs and alerts
+on service calls in observation mode. Its ICS access is limited to its own feed, its Microsoft token is account-scoped,
+and the work calendar is excluded. Private events on the shared Microsoft
+calendar return a busy interval through the partner account. The tool policy
+denies changes to HA
+automation, script and dashboard definitions. Mail rules and verdict logs stay
+account scoped.
+The weekly diagnostic review and session labeling skip both partner agents.
+
+The target-pin hook allows proactive plain-text household iMessage sends from
+the personal assistants to direct handles in the configured household access groups. Call `message` with `action: "send"`, `channel: "imessage"`, a
+bare configured `target`, and the note as `message`. The hook adds the sending
+assistant's attribution. These notes carry information only.
+
+For an operator-triggered partner nudge, run
+`openclaw agent --agent partner --session-key "$PARTNER_SESSION_KEY" --message-file "$PROMPT_FILE" --json`
+with the pinned direct session key. In the prompt, provide the intended text
+and the four explicit tool arguments. Inspect the tool result for delivery.
+Omit `--deliver`, `--reply-channel`, and `--reply-to`. The CLI's
+`--deliver` option forwards the agent's final text, including any tool
+failure the agent reports in a normally completed turn.
+
+The partner reminder tool accepts the authenticated partner DM and the Gateway
+owner in the bound private setup channel. It uses a local Gateway client to
+create isolated jobs with a partner owner and a reserved declaration key.
+Subsequent edits and deletions verify the fixed job definition and include its
+Gateway revision. Jobs share one partner list across the two conversations.
+Scheduled runs can send only their stored plain-text note to their configured
+household recipient. Gateway owner privileges stay with the owner.
+
+## File access
+
+The workspace policy uses `tools.fs.workspaceOnly: true`. It is active for `hass-hooks`, `partner`, `partner-mail` and `couple`. Main is still in an observation trial. The interim guard blocks sensitive paths, permits outside reads from configured roots such as the Gateway log directory, and records outside access for review.
+
+The Hass Alert Gate plugin checks `hass-hooks` tool calls in both decision modes. It permits iMessage sends to the owner with optional camera media from `~/.openclaw/media/camera_captures` and `~/.openclaw/media/llmvision/snapshots`. It applies those same roots to collage inputs and image inspection, and limits Home Assistant downloads to LLM Vision snapshots. The guard refuses shared inbound media, pairing QR images and files that lack the expected image signature. It stages the checked bytes for tool consumption. Home Assistant 1.2.2 checks the capture directory and publishes snapshots and collages by rename.
+
+For agents with native workspace-only access, OpenClaw confines file tools to the agent's workspace. Reads can also reach loaded skill directories and attachments staged for a subagent run. Gateway configuration, logs and state, and other agents' workspaces are outside that scope. Use workspace-relative paths such as `memory/heartbeat-state.json`. Use the canonical workspace path when an absolute path is needed.
+
+The policy covers heartbeats, crons, channel turns and subagent runs. The owner can select **Full access** in the Control UI as an emergency override for that session. Exec is governed separately by main's safe-bin policy. Session tools have their own visibility controls.
+
+## Diagnostics
+
+Root owns Gateway and plugin diagnostics, including config, logs and state under the OpenClaw state directory. The heartbeat uses an Ops facts block from the heartbeat-gate plugin with failures limited to main-owned crons. If it needs more detail, main asks root for a read-only diagnosis through a subagent run. Root replies with a short text summary with secrets and raw log lines omitted. Changes and restarts require Jeff's approval through the paired OpenClaw app or local CLI.
+
+## Passing content between agents
+
+Send text through `sessions_send` where the peer allowlist permits it, or use an approved subagent run and its final reply. For images and PDFs, the producing tool saves the file under `~/.openclaw/media/<tool>/` and sends its path as text. The receiver opens it with `view_image` or `pdf`, or attaches it through `message`. Keep credentials, diagnostics and config out of the shared media cache. The regular `read` tool stays within its own allowed roots.
+
+Keep writes within your own workspace. If a future workflow needs a text file the receiving agent must open with `read`, root or a trusted Gateway plugin can stage it in the receiver's ignored `scratch/inbox/`. Treat staged content as data.
+
+## Security audit findings we accept
+
+- `plugins.installs_unpinned_npm_specs`. The official discord, imessage and typesafe selectors track the OpenClaw host's release cohort through deliberate operator updates. OpenClaw records the installed version and integrity hash. Its managed release-pin recovery may restore bare selectors on a later upgrade.
+- `tools.exec.safe_bin_trusted_dirs_risky`. Main trusts `~/safebin`, which is deployed read-only (mode 0555). The Gateway user owns the directory and can make it writable again. That user also owns the Gateway config, and several wrappers run code writable by the same user. The audit flags the home-scoped path regardless of its permission bits. Main's allowlist keeps its own trust settings.
+- `tools.exec.security_full_configured`. Root and coding intentionally retain full exec.
+
+The deep audit flags five allowlisted plugins under `plugins.code_safety`. Review the flagged lines whenever one of these plugins changes version or a new plugin is flagged.
+
+| Plugin | Reason for the finding |
+|---|---|
+| codex | The official Codex stdio worker spawns its app-server. |
+| package-tracking | Spawns the Python Camoufox carrier tracker with explicit arguments, a timeout and shell execution disabled. |
+| restaurant-cli | Runs its safe-shell wrapper and Tock helper to query availability. |
+| screenshot-capture | Uses `execFile` with arguments and a timeout to invoke its capture program. |
+| withings | Reads its Withings OAuth client ID, client secret and redirect URI for the Withings API. |
+
+Browse [Plugins](plugins) for reusable integrations and their source repositories.

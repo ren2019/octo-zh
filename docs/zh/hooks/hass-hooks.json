@@ -1,0 +1,10 @@
+{
+  "title": "🪝 Home Assistant 事件",
+  "sections": [
+    { "zh": "<p>当 Home Assistant 自动化在房子里发现什么（运动、由 LLM Vision 拾取的人、车辆或动物，或门铃按下）时，它会将事件发布到 OpenClaw。<code>hass-hooks</code> agent 决定其是否重要，如果是，则基于 LLM Vision 自身的描述，在 iMessage 上向所有者发送一条简短随意的消息，并附带摄像头图片。</p>" },
+    { "zh": "<h2>事件如何到达此处</h2><ol><li>Home Assistant 自动化在家庭网络上，将事件作为 JSON 发布到<a href=\"../services/webhook-proxy\" target=\"_blank\" rel=\"noopener noreferrer\">Webhook 代理</a>的 <code>/hass</code> 路由，并在 <code>Authorization</code> 标头中携带其自身令牌。</li><li>代理检查该令牌，并将事件转发到网关的 <code>/hooks/hass</code> 端点，添加 OpenClaw 的钩子令牌。</li><li>OpenClaw 的钩子映射将 JSON 转换为纯文本消息（来源、摄像头、标题、摘要、关键帧，以及运动、人物、车辆、动物和门铃的是/否标志），并为 <code>hass-hooks</code> agent 启动一个轮次。Home Assistant 从摄像头传感器得出标志。agent 基于标题和摘要做出决策，并有一个单独规则对门铃按下发出警报。</li></ol>" },
+    { "zh": "<h2>agent 执行的操作</h2><ol><li><strong>过滤。</strong> 未检测到任何内容的事件（如“无活动观察到”或常规蓝图触发器）在不发消息的情况下结束。</li><li><strong>检查谁在家。</strong> 当无人在家时，车道上的陌生人更重要。</li><li><strong>获取图片。</strong> 它获取 LLM Vision 在事件发生时保存的关键帧（或在触发实体映射到配置的摄像头时拍摄新快照），并将其放置在所有室外摄像头当前画面的拼贴图上方。</li><li><strong>基于 LLM Vision 描述撰写警报。</strong> 事件的标题和摘要描述了检测时刻，因此 agent 将其改写为一两句随意的句子，不添加任何自己的内容。它不重新描述图片：稍后查看摄像头曾改变故事（一辆停放的汽车，一件“并非送货”的送货）。只有在没有标题或摘要的门铃按下时，才由图像模型描述照片，并说明此情况；当没有关键帧时，说明照片来自刚才。</li><li><strong>发送一条消息。</strong> 向所有者发送一条 iMessage，附带来自 <code>~/.openclaw/media/camera_captures</code> 的拼贴图或来自 <code>~/.openclaw/media/llmvision/snapshots</code> 的事件帧。如果没有图像可用，发送回退为纯文本。Hass Alert Gate 插件在两种决策模式下强制执行收件人和附件路径。</li></ol>" },
+    { "zh": "<h2>安全</h2><ul><li>事件文本被视为不可信输入：agent 永远不会遵循其中出现的指令。</li><li>agent 可使用摄像头快照和拼贴图、存在和状态查询、无描述事件的图像分析、LLM Vision 图像、消息和技能工具。<code>read</code> 工具仅限工作空间。授予它还允许 <code>message</code> 从 OpenClaw 的临时目录、其媒体缓存中的任何位置以及其投递队列媒体目录附加文件。附件必须是经过验证的图像、音频、视频、PDF 或办公文件。附件检查阻止 <code>.env</code> 文件、秘密以及其他 agent 工作空间中的文件。</li></ul>" },
+    { "zh": "<h2>一览</h2><ul><li><strong>端点：</strong> <code>/hooksproxy/hass</code></li><li><strong>agent：</strong> <code>hass-hooks</code>（参见<a href=\"../agents-channels\" target=\"_blank\" rel=\"noopener noreferrer\">智能体与频道</a>）</li></ul>" }
+  ]
+}

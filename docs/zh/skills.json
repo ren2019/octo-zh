@@ -1,0 +1,8 @@
+{
+  "title": "技能",
+  "sections": [
+    { "zh": "<p>技能是指令文件（<code>SKILL.md</code>，用 Markdown 编写），教会 agent 如何做某项特定工作：使用哪些工具、按什么顺序、遵循什么规则。agent 仅在任务需要时才加载技能。</p><p>与<a href=\"./plugins\" target=\"_blank\" rel=\"noopener noreferrer\">插件</a>不同，技能不向 agent 添加工具；它告诉 agent 如何使用其已有的工具。有些技能附带脚本，agent 用其 shell 工具运行。</p><p>Octo 发布 <strong>3 个技能</strong>，按源所在位置分组。技能页面解释每个技能的作用，并在可用时链接到公开源代码。</p>" },
+    { "zh": "<h2>📦 开源</h2><p>源在公开仓库中的技能，因此其他 OpenClaw 安装也可以使用它们。</p><table><thead><tr><th></th><th>技能</th><th>被谁使用</th><th>描述</th><th>来源</th></tr></thead><tbody><tr><td>🔍</td><td><a href=\"./skills/agent-review\" target=\"_blank\" rel=\"noopener noreferrer\">Agent Review</a></td><td><code>root</code></td><td>每周审阅会话记录、工具故障、定时作业错误和记忆文件。为其确信有把握的每个反复出现的问题建立 GitHub 议题，并发送按优先级排序的摘要。</td><td><a href=\"https://github.com/JeffSteinbok/openclaw-hub/tree/main/skills/agent-review\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub ↗</a></td></tr><tr><td>📊</td><td><a href=\"./skills/usage-report\" target=\"_blank\" rel=\"noopener noreferrer\">Usage Report</a></td><td><code>root</code></td><td>每周模型 API 使用量和成本报告，按 agent、定时作业和模型细分。渲染为 PDF 并发布到 Discord。</td><td><a href=\"https://github.com/JeffSteinbok/openclaw-hub/tree/main/skills/usage-report\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub ↗</a></td></tr></tbody></table>" },
+    { "zh": "<h2>🔒 私有（octo）</h2><p>Octo 专属技能。源是私有的，但每个技能的页面发布在此处。</p><table><thead><tr><th></th><th>技能</th><th>被谁使用</th><th>描述</th><th>来源</th></tr></thead><tbody><tr><td>🏠</td><td><a href=\"./skills/ha-smb\" target=\"_blank\" rel=\"noopener noreferrer\">HA SMB</a></td><td><code>coding</code></td><td>通过其 SMB 文件共享读取和编辑 Home Assistant 的配置文件（自动化、脚本、蓝图）。</td><td>私有</td></tr></tbody></table>" }
+  ]
+}

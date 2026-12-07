@@ -1,0 +1,7 @@
+{
+  "title": "发布说明：2026 年 3 月",
+  "sections": [
+    { "zh": "<h2>2026 年 3 月 9 – 15 日这一周</h2><ul><li><strong>多邮箱 Fastmail。</strong> Fastmail SSE 可以监视多个邮箱，使用独立规则，并提取跟踪号以自动更新包裹。<a href=\"https://octo.steinbok.net/services/fastmail-sse.html\" target=\"_blank\" rel=\"noopener noreferrer\">Fastmail SSE</a></li><li><strong>为 agent 提供更多工具。</strong> Octo 添加了 GitHub 议题工具、股票报价、更多 Home Assistant 操作，以及 TripIt 和额外 ICS 源的日历支持。<a href=\"https://octo.steinbok.net/plugins/github.html\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub 插件</a> · <a href=\"https://octo.steinbok.net/plugins.html\" target=\"_blank\" rel=\"noopener noreferrer\">插件目录</a></li></ul>" },
+    { "zh": "<h2>2026 年 3 月 2 – 8 日这一周</h2><ul><li><strong>事件驱动的邮件。</strong> Fastmail 集成让 OpenClaw 通过规则处理来信，并将选定事件交给 agent。<a href=\"https://octo.steinbok.net/services/fastmail-sse.html\" target=\"_blank\" rel=\"noopener noreferrer\">Fastmail SSE</a></li><li><strong>新集成。</strong> Octo 添加了 Outlook 邮件和日历、ICS 日历、Spotify、Weight Watchers 和餐厅搜索。<a href=\"https://octo.steinbok.net/plugins.html\" target=\"_blank\" rel=\"noopener noreferrer\">插件目录</a></li><li><strong>生成的文档。</strong> Octo 开始从其源配置生成插件、服务和定时工作的公开目录。<a href=\"https://octo.steinbok.net/about-docs.html\" target=\"_blank\" rel=\"noopener noreferrer\">关于这些文档</a></li></ul><p><a href=\"../release-notes\" target=\"_blank\" rel=\"noopener noreferrer\">当前发布说明</a></p>" }
+  ]
+}

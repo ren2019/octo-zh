@@ -1,0 +1,8 @@
+{
+  "title": "🛡️ Hass Guard",
+  "sections": [
+    { "zh": "<p>将 Hassonic 和 Octo MCP 背后的 agent（<code>hassonic</code> 和 <code>external</code>）限制在 Home Assistant 操作的允许列表内，并阻止任何其决策模型未评为安全的操作。</p>" },
+    { "zh": "<h2>配置 Schema</h2><table><thead><tr><th>字段</th><th>类型</th><th>必填</th><th>描述</th></tr></thead><tbody><tr><td><code>agents</code></td><td>string[]</td><td>可选</td><td>要守卫的 agent ID。默认 [\"hassonic\"]。</td></tr><tr><td><code>policies</code></td><td>object</td><td>可选</td><td>—</td></tr><tr><td><code>alertTarget</code></td><td>string</td><td>可选</td><td>将被阻止的调用发布到何处，格式为 &lt;channel&gt;:&lt;target&gt;，例如 \"discord:channel:&lt;id&gt;\"。未设置表示无警报。</td></tr></tbody></table>" },
+    { "zh": "<h2>配置示例</h2><pre><code>\"plugins\": { \"entries\": { \"hass-guard\": { \"enabled\": true, \"config\": { \"agents\": [\"hassonic\", \"external\"], \"alertTarget\": \"discord:channel:&lt;id&gt;\" } } } }</code></pre><p>安全检查使用每个受守卫 agent 自己的 <code>decisionModel</code>。</p>" }
+  ]
+}

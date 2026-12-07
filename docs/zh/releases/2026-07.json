@@ -1,0 +1,8 @@
+{
+  "title": "发布说明：2026 年 7 月",
+  "sections": [
+    { "zh": "<h2>2026 年 7 月 13 – 19 日这一周</h2><ul><li><strong>工程工作流。</strong> Octo 引入了一个工作流，将运行发现转化为 GitHub 议题，并将修复经过规划、实施和评审。<a href=\"https://octo.steinbok.net/harness.html\" target=\"_blank\" rel=\"noopener noreferrer\">工程工作流</a></li></ul>" },
+    { "zh": "<h2>2026 年 7 月 6 – 12 日这一周</h2><ul><li><strong>插件元数据验证。</strong> 无效的插件清单现在会使文档构建失败，因此维护者可以在发布前修复格式错误的目录条目。<a href=\"https://octo.steinbok.net/about-docs.html\" target=\"_blank\" rel=\"noopener noreferrer\">关于这些文档</a></li></ul>" },
+    { "zh": "<h2>2026 年 7 月 1 – 5 日这一周</h2><ul><li><strong>公开文档预览。</strong> Octo 开始在同一构建中渲染和验证完整站点，因此维护者可以在发布前预览页面。<a href=\"https://octo.steinbok.net/about-docs.html\" target=\"_blank\" rel=\"noopener noreferrer\">关于这些文档</a></li><li><strong>Home Assistant 仪表盘。</strong> OpenClaw Hub 添加了读取和写入 Lovelace 仪表盘配置的工具。<a href=\"https://github.com/JeffSteinbok/openclaw-hub\" target=\"_blank\" rel=\"noopener noreferrer\">OpenClaw Hub</a></li></ul><p><a href=\"../release-notes\" target=\"_blank\" rel=\"noopener noreferrer\">当前发布说明</a></p>" }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "title": "钩子",
+  "sections": [
+    { "zh": "<p>钩子是网关上的一个 Web 地址，其他系统在发生某事时调用它（例如门铃按下）。每次调用都会为一个 agent 启动一个轮次，因此 Octo 在事件发生时就做出反应，而非按计划（定时工作，参见<a href=\"./scheduled-tasks\" target=\"_blank\" rel=\"noopener noreferrer\">定时任务</a>）。</p><p>对 OpenClaw 钩子端点（<code>/hooks/...</code>）的每次调用必须携带 OpenClaw 的钩子令牌。发件人以两种方式之一到达：</p><ul><li><strong>通过<a href=\"./services/webhook-proxy\" target=\"_blank\" rel=\"noopener noreferrer\">Webhook 代理</a></strong>，Home Assistant 使用其自身路由令牌进行身份验证。代理在转发事件前添加网关钩子令牌。</li><li><strong>直接</strong>，针对持有钩子令牌本身的家庭网络上的服务。</li></ul><p>与 Octo 进行对话（而非向其发送事件）的 App，记录在<a href=\"./connected-apps\" target=\"_blank\" rel=\"noopener noreferrer\">已连接的应用</a>下。</p><p>Octo 发布 <strong>1 个钩子</strong>：</p><table><thead><tr><th></th><th>钩子</th><th>端点</th><th>描述</th></tr></thead><tbody><tr><td>𪝔</td><td><a href=\"./hooks/hass-hooks\" target=\"_blank\" rel=\"noopener noreferrer\">Home Assistant 事件</a></td><td><code>/hooksproxy/hass</code></td><td>Home Assistant 通过 Webhook 代理报告运动、LLM Vision 检测和门铃按下；hass-hooks agent 通过 iMessage 向所有者发送 LLM Vision 对事件的描述，并附带摄像头拼贴图。</td></tr></tbody></table>" }
+  ]
+}

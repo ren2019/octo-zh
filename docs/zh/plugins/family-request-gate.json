@@ -1,0 +1,8 @@
+{
+  "title": "👪 Family Request Gate",
+  "sections": [
+    { "zh": "<p>为每个人发给 family 或 group agent 的请求，记录一个决策模型给出的“处理/询问所有者/拒绝”判定，紧邻 agent 的实际操作。仅日志。</p>" },
+    { "zh": "<h2>配置 Schema</h2><table><thead><tr><th>字段</th><th>类型</th><th>必填</th><th>描述</th></tr></thead><tbody><tr><td><code>agents</code></td><td>string[]</td><td>可选</td><td>其请求被评判的 agent。默认 [\"family\", \"group\"]。</td></tr><tr><td><code>decisionAgent</code></td><td>string</td><td>可选</td><td>其 decisionModel 作答的 agent（family 和 group 没有）。默认 \"main\"。</td></tr><tr><td><code>owner</code></td><td>string</td><td>可选</td><td>session.identityLinks 中的所有者身份键。设置为匹配你的本地配置。</td></tr><tr><td><code>logFile</code></td><td>string</td><td>可选</td><td>JSONL 决策日志。默认 ~/.openclaw/logs/family-request-gate.jsonl。</td></tr></tbody></table>" },
+    { "zh": "<h2>配置示例</h2><pre><code>\"family-request-gate\": { \"enabled\": true, \"hooks\": { \"allowConversationAccess\": true }, \"config\": {} }</code></pre><p><code>hooks.allowConversationAccess</code> 是 <code>before_agent_reply</code> 和 <code>agent_end</code> 所必需的。<code>main</code> 拥有 <code>decisionModel: typesafe/jev-latest</code>。</p>" }
+  ]
+}

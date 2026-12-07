@@ -1,0 +1,28 @@
+{
+  "name": "octo-zh",
+  "version": "1.0.0",
+  "description": "非官方阅读工具，供研究 Jeff Steinbok 的 Octo 个人 OpenClaw 实例。仓库及站点托管的文件不包含上游正文、图片或预生成译稿。文档正文由读者浏览器直接向上游已公开的 GitHub Markdown 文件请求；中文译文为预置静态译文（`docs/zh/*.json`），**不依赖浏览器 Translator API、不依赖服务端、代理或 API key**。上游原文及应用名称归其各自权利人。",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "preview": "python3 -m http.server 48756 -d docs",
+    "test": "node smoke.cjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ren2019/octo-zh.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ren2019/octo-zh/issues"
+  },
+  "homepage": "https://github.com/ren2019/octo-zh#readme",
+  "dependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}

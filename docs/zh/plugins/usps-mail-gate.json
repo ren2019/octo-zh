@@ -1,0 +1,8 @@
+{
+  "title": "📮 USPS Mail Gate",
+  "sections": [
+    { "zh": "<p>为 USPS Informed Delivery 摘要中的每个邮件，记录决策模型给出的重要性和收件人，紧邻 usps-mail 规则所做的决定。仅日志。</p>" },
+    { "zh": "<h2>配置 Schema</h2><table><thead><tr><th>字段</th><th>类型</th><th>必填</th><th>描述</th></tr></thead><tbody><tr><td><code>agents</code></td><td>string[]</td><td>可选</td><td>其 USPS 转交被评判的 agent。默认 [\"main\"]。</td></tr><tr><td><code>threshold</code></td><td>number</td><td>可选</td><td>P(urgent) + P(high) 达到或超过此值时计为“向收件人发短信”。默认 0.5。</td></tr><tr><td><code>uspsConfigFile</code></td><td>string</td><td>可选</td><td>usps-mail 的 config.json（路由、former_residents、home_street）。默认为配置的邮件工作空间中的 usps-mail/config.json。</td></tr><tr><td><code>logFile</code></td><td>string</td><td>可选</td><td>JSONL 决策日志。默认 ~/.openclaw/logs/usps-mail-gate.jsonl。</td></tr></tbody></table>" },
+    { "zh": "<h2>配置示例</h2><pre><code>\"usps-mail-gate\": { \"enabled\": true, \"hooks\": { \"allowConversationAccess\": true }, \"config\": {} }</code></pre><p><code>hooks.allowConversationAccess</code> 是 <code>before_agent_reply</code> 所必需的。被门控的 agent 需要 <code>decisionModel</code>（<code>main</code> 拥有 <code>typesafe/jev-latest</code>）。</p>" }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Obsidian 库索引器",
+  "sections": [
+    { "zh": "<p>长期运行的服务，监视 Obsidian 库并保持 SQLite 全文搜索索引（FTS5）最新，因此<a href=\"https://github.com/JeffSteinbok/carapace-obsidian\" target=\"_blank\" rel=\"noopener noreferrer\">carapace-obsidian</a> 插件无需读取每个文件即可搜索笔记。在 Mac mini 上它从 LaunchAgent <code>com.octo.openclaw.obsidian-indexer</code> 运行。</p>" },
+    { "zh": "<h2>特性</h2><ul><li>使用 <code>chokidar</code> 监视库，并在文件变更时重新索引</li><li>解析 Markdown 前置元数据、标签和 <code>[[wikilinks]]</code></li><li>将索引保存在 WAL 模式的 SQLite FTS5 数据库中，使读写可以同时进行</li><li>插件以只读方式打开数据库，因此永与索引器冲突</li><li>支持前缀匹配（<code>wash</code> 找到 <code>washer</code> 和 <code>washing</code>）和 OR 查询</li></ul>" },
+    { "zh": "<h2>架构</h2><pre><code>┌──────────────────┐       ┌──────────────────┐       ┌────────────────┐\n│ Obsidian vault   │       │ Indexer service  │       │ Plugin (r/o)   │\n│ (Markdown files) │──────▶│ (chokidar watch) │──────▶│ (VaultReader)  │\n│                  │ watch │ SQLite FTS5 DB   │  read │ vault tools    │\n└──────────────────┘       └──────────────────┘       └────────────────┘</code></pre>" },
+    { "zh": "<h2>库位置</h2><p>索引器读取本地 Obsidian 库。在 macOS 上，Microsoft OneDrive 应用可以保持该文件夹在设备间同步。</p>" },
+    { "zh": "<h2>环境变量</h2><p>LaunchAgent 设置两者：</p><table><thead><tr><th>变量</th><th>必填</th><th>描述</th></tr></thead><tbody><tr><td><code>OBSIDIAN_VAULT_ROOT</code></td><td>是</td><td>要监视的本地库文件夹</td></tr><tr><td><code>OBSIDIAN_INDEX_LOCATION</code></td><td>否</td><td>索引数据库写入位置（默认 <code>~/.openclaw/obsidian-index.db</code>）</td></tr></tbody></table>" },
+    { "zh": "<h2>日志</h2><pre><code>tail -f ~/Library/Logs/openclaw-obsidian-indexer.log\nlaunchctl kickstart -k gui/$(id -u)/com.octo.openclaw.obsidian-indexer   # 重启</code></pre>" },
+    { "zh": "<h2>源代码</h2><p>索引器和 OpenClaw 插件都从<a href=\"https://github.com/JeffSteinbok/carapace-obsidian\" target=\"_blank\" rel=\"noopener noreferrer\">carapace-obsidian</a> 仓库分发，其中有完整的安装和配置细节。</p>" }
+  ]
+}

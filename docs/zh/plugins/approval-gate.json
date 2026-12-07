@@ -1,0 +1,8 @@
+{
+  "title": "✅ Approval Gate",
+  "sections": [
+    { "zh": "<p>在日志或强制模式下检查显式的 OpenClaw 升级批准。</p>" },
+    { "zh": "<h2>配置 Schema</h2><table><thead><tr><th>字段</th><th>类型</th><th>必填</th><th>描述</th></tr></thead><tbody><tr><td><code>mode</code></td><td>string</td><td>可选</td><td>默认为 log。enforce 会在匹配的工具调用上对 deny 或 unrelated 进行否决。允许值：<code>log</code>、<code>enforce</code>。</td></tr><tr><td><code>agents</code></td><td>string[]</td><td>可选</td><td>其受审批门控的操作被评判的 agent。默认 [\"root\", \"main\", \"coding\"]。</td></tr><tr><td><code>decisionAgent</code></td><td>string</td><td>可选</td><td>其 decisionModel 作答的 agent（coding 没有）。默认 \"root\"。</td></tr><tr><td><code>logFile</code></td><td>string</td><td>可选</td><td>JSONL 决策日志。默认 ~/.openclaw/logs/approval-gate.jsonl。</td></tr></tbody></table>" },
+    { "zh": "<h2>配置示例</h2><pre><code>\"approval-gate\": { \"enabled\": true, \"hooks\": { \"allowConversationAccess\": true }, \"config\": {} }</code></pre><p><code>hooks.allowConversationAccess</code> 是 <code>before_agent_reply</code> 和 <code>agent_end</code> 所必需的。<code>root</code> 拥有 <code>decisionModel: typesafe/jev-latest</code>。</p>" }
+  ]
+}

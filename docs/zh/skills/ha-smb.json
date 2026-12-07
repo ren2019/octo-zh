@@ -1,0 +1,6 @@
+{
+  "title": "🏠 HA SMB",
+  "sections": [
+    { "zh": "<p>通过其 SMB 文件共享读取和编辑 Home Assistant 的配置文件（自动化、脚本、蓝图）。</p>" }
+  ]
+}

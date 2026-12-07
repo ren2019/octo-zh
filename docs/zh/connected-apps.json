@@ -1,0 +1,7 @@
+{
+  "title": "已连接的应用",
+  "sections": [
+    { "zh": "<p>在 OpenClaw 之外、直接与 Octo 通信的 App，通过<a href=\"./external-integrations\" target=\"_blank\" rel=\"noopener noreferrer\">外部集成</a>中描述的公共入口点通信。与<a href=\"./agents-channels#channels\" target=\"_blank\" rel=\"noopener noreferrer\">频道</a>（OpenClaw 主动连出的频道）不同，这些 App 是连入的，其能做什么取决于它们如何验证以及到达哪个 agent。</p><table><thead><tr><th>集成</th><th>是什么</th><th>如何连接</th></tr></thead><tbody><tr><td><a href=\"./hassonic\" target=\"_blank\" rel=\"noopener noreferrer\">Hassonic</a></td><td>Home Assistant 的原生 iOS App</td><td>配对的网关设备，仅与专用的 <code>hassonic</code> agent 通信</td></tr><tr><td><a href=\"./mcp\" target=\"_blank\" rel=\"noopener noreferrer\">OctoDot</a></td><td>ChatGPT 中的一个<a href=\"https://openai.com/index/introducing-dots/\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI Dot</a></td><td>自定义 MCP 连接器连接 Octo MCP，通过 WorkOS 登录；读取以精简形式返回，更改通过专用的 <code>external</code> agent 进行</td></tr></tbody></table>" },
+    { "zh": "<p>本节不涵盖 Webhook。以单向事件触发 agent 的系统（如 Home Assistant 摄像头警报和 GitHub 议题），记录在<a href=\"./hooks\" target=\"_blank\" rel=\"noopener noreferrer\">钩子</a>下。</p>" }
+  ]
+}

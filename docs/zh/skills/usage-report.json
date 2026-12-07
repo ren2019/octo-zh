@@ -1,0 +1,6 @@
+{
+  "title": "📊 Usage Report",
+  "sections": [
+    { "zh": "<p>每周模型 API 使用量和成本报告，按 agent、定时作业和模型细分。渲染为 PDF 并发布到 Discord。</p><blockquote><strong>来源：</strong><a href=\"https://github.com/JeffSteinbok/openclaw-hub/tree/main/skills/usage-report\" target=\"_blank\" rel=\"noopener noreferrer\">openclaw-hub</a></blockquote>" }
+  ]
+}

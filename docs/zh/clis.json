@@ -1,0 +1,8 @@
+{
+  "title": "命令行工具",
+  "sections": [
+    { "zh": "<p>命令行工具是 agent 可用其 <code>exec</code>（shell）工具运行的小型命令行程序，用于不需要完整插件的作业。</p>" },
+    { "zh": "<h2>工作原理</h2><ol><li><strong>经批准的程序集中在一处。</strong> 在 Mac mini 上，经批准的命令位于 <code>~/safebin/</code>。大多数是短小的包装脚本，调用其仓库中的真实工具。</li><li><strong>每个 agent 一个允许列表。</strong> <code>main</code> agent 的 <code>exec</code> 以 <code>allowlist</code> 模式运行：它只能运行其 <code>safeBins</code> 列表中命名的命令，每个命令对其接受的参数有限制。<code>root</code> 以 <code>full</code> 模式运行以进行管理工作。各 agent 的权限，参见<a href=\"./agents-channels\" target=\"_blank\" rel=\"noopener noreferrer\">智能体与频道</a>。</li></ol>" },
+    { "zh": "<h2>可用 CLI</h2><p>仅列出公开源代码的 CLI；Octo 发布 <strong>1</strong> 个。</p><table><thead><tr><th>CLI</th><th>摘要</th><th>示例</th></tr></thead><tbody><tr><td><a href=\"https://github.com/JeffSteinbok/openclaw-hub/tree/main/clis/waitlistme\" target=\"_blank\" rel=\"noopener noreferrer\"><code>waitlistme</code></a></td><td>从命令行加入 Waitlist.me 队列，或查询其状态</td><td>—</td></tr></tbody></table>" }
+  ]
+}

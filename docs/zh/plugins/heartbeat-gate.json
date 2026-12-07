@@ -1,0 +1,8 @@
+{
+  "title": "💓 Heartbeat Gate",
+  "sections": [
+    { "zh": "<p>决定心跳是否有足够紧急需要向所有者发消息的内容，依据硬事实而非完整 LLM 轮次。</p>" },
+    { "zh": "<h2>配置 Schema</h2><table><thead><tr><th>字段</th><th>类型</th><th>必填</th><th>描述</th></tr></thead><tbody><tr><td><code>agents</code></td><td>string[]</td><td>可选</td><td>其心跳轮次被门控的 agent。默认 [\"main\"]。</td></tr><tr><td><code>mode</code></td><td>string</td><td>可选</td><td>log（默认）：仅记录决策。enforce：当没有紧急内容时跳过心跳轮次。允许值：<code>log</code>、<code>enforce</code>。</td></tr><tr><td><code>threshold</code></td><td>number</td><td>可选</td><td>在 enforce 模式下，当 P(urgent) 低于此值时跳过轮次。默认 0.3。</td></tr><tr><td><code>logFile</code></td><td>string</td><td>可选</td><td>JSONL 决策日志。默认 ~/.openclaw/logs/heartbeat-gate.jsonl。</td></tr><tr><td><code>factsContext</code></td><td>boolean</td><td>可选</td><td>在 heartbeat-main 前添加 Ops 事实块。默认 false。</td></tr><tr><td><code>calendarDir</code></td><td>string</td><td>可选</td><td>包含 main 日历快照文件的文件夹。默认为配置的 main 工作空间的 memory 目录。</td></tr><tr><td><code>pluginHealthFile</code></td><td>string</td><td>可选</td><td>最新的插件健康检查结果。默认 ~/.openclaw/state/plugin-health.json。</td></tr></tbody></table>" },
+    { "zh": "<h2>配置示例</h2><pre><code>\"heartbeat-gate\": { \"enabled\": true, \"hooks\": { \"allowConversationAccess\": true }, \"config\": { \"mode\": \"log\", \"threshold\": 0.3 } }</code></pre><p><code>hooks.allowConversationAccess</code> 是 <code>before_agent_reply</code> 和 <code>agent_end</code> 所必需的。被门控的 agent（<code>main</code>）需要 <code>decisionModel</code>。<code>calendarDir</code>（默认“配置的 main 工作空间的 <code>memory/</code> 目录”）和 <code>pluginHealthFile</code>（默认 <code>~/.openclaw/state/plugin-health.json</code>）覆盖事实的读取位置。</p>" }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "title": "🗄️ Config Backup",
+  "sections": [
+    { "zh": "<p>仅在有变更时，将 OpenClaw 配置和 agent 工作空间提交到 Git。</p>" },
+    { "zh": "<h2>配置 Schema</h2><p><em>未记录插件配置 schema。</em></p>" },
+    { "zh": "<h2>工具</h2><h3><code>config_backup_run</code></h3><p>将 OpenClaw 配置和 agent 工作空间备份到 Git。将 ~/.openclaw 配置文件复制到 Git 仓库，仅在内容发生变化时（SHA-256 检测）才提交并推送。</p><table><thead><tr><th>名称</th><th>类型</th><th>必填</th><th>描述</th></tr></thead><tbody><tr><td><code>check_only</code></td><td>boolean</td><td>可选</td><td>仅检查变更而不提交。默认 <code>False</code>。</td></tr><tr><td><code>force</code></td><td>boolean</td><td>可选</td><td>即使未检测到变更也强制备份。默认 <code>False</code>。</td></tr><tr><td><code>verbose</code></td><td>boolean</td><td>可选</td><td>包含详细诊断输出。默认 <code>False</code>。</td></tr></tbody></table>" },
+    { "zh": "<h2>命令行使用</h2><p>构建插件还会生成独立的命令行版本，每个工具对应一个命令。为任何命令添加 <code>--json</code> 以输出 JSON。</p><pre><code>cd plugins/config-backup\nnpm install &amp;&amp; npm run build\nnode dist/bin/config-backup.js --help</code></pre><p>命令：</p><pre><code>node dist/bin/config-backup.js config-backup-run &lt;check_only&gt; &lt;force&gt; &lt;verbose&gt;</code></pre>" }
+  ]
+}

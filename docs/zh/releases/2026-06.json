@@ -1,0 +1,6 @@
+{
+  "title": "发布说明：2026 年 6 月",
+  "sections": [
+    { "zh": "<h2>2026 年 6 月 1 – 7 日这一周</h2><ul><li><strong>只读 Obsidian 搜索。</strong> Agent 可以按文本或标签搜索笔记、读取近期笔记并跟随反向链接。<a href=\"https://octo.steinbok.net/plugins.html\" target=\"_blank\" rel=\"noopener noreferrer\">插件目录</a></li><li><strong>线程化的 Fastmail 回复。</strong> Fastmail 插件可以发送保持在原邮件线程中的回复。<a href=\"https://github.com/JeffSteinbok/openclaw-hub\" target=\"_blank\" rel=\"noopener noreferrer\">OpenClaw Hub</a></li><li><strong>Carapace 插件 SDK。</strong> 首个 SDK 版本为 OpenClaw 插件作者提供了生成命令行工具和发现工具契约的方式。<a href=\"https://github.com/JeffSteinbok/carapace-plugin-sdk\" target=\"_blank\" rel=\"noopener noreferrer\">Carapace 插件 SDK</a></li></ul><p><a href=\"../release-notes\" target=\"_blank\" rel=\"noopener noreferrer\">当前发布说明</a></p>" }
+  ]
+}

@@ -168,10 +168,14 @@ async function renderMermaid() {
 }
 async function loadEN(id) {
   if (enCache.has(id)) return enCache.get(id);
-  const url = './en/' + id + '.md';
-  const response = await fetch(url, { credentials: 'omit', referrerPolicy: 'no-referrer' });
-  if (!response.ok) throw Error('upstream unavailable');
-  const markdown = await response.text();
+  let markdown;
+  if (window.OCTO_EN_DATA) markdown = window.OCTO_EN_DATA[id];
+  else {
+    const response = await fetch('./en/' + id + '.md', { credentials: 'omit', referrerPolicy: 'no-referrer' });
+    if (!response.ok) throw Error('upstream unavailable');
+    markdown = await response.text();
+  }
+  if (markdown == null) throw Error('upstream unavailable');
   const nodes = renderSections(markdown, id);
   enCache.set(id, nodes);
   return nodes;
@@ -191,9 +195,10 @@ async function load(id, jump = '') {
   let zhSections = [{ zh: '<p>本页中文译文未能加载，可点击段落查看英文原文。</p>' }];
   let zhTitle = page.title;
   try {
-    const res = await fetch('./zh/' + id + '.json');
-    if (res.ok) {
-      const data = await res.json();
+    let data;
+    if (window.OCTO_ZH_DATA) data = window.OCTO_ZH_DATA[id];
+    else { const res = await fetch('./zh/' + id + '.json'); if (res.ok) data = await res.json(); }
+    if (data) {
       if (data.title) zhTitle = data.title;
       if (data.sections && data.sections.length) zhSections = data.sections;
     }

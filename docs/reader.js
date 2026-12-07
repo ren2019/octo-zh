@@ -85,6 +85,8 @@ function expandTo(id) {
   while (el) { el.open = true; el = el.parentElement.closest('details'); }
 }
 function clean(html, page) {
+  // 将 markdown 的 mermaid 代码块转为可渲染容器（data-mermaid 在 sanitize 中保留）
+  html = html.replace(/<pre><code class="language-mermaid">([\s\S]*?)<\/code><\/pre>/g, (m, code) => '<div data-mermaid>' + code + '</div>');
   const dom = DOMPurify.sanitize(html, { RETURN_DOM_FRAGMENT: true,
     FORBID_TAGS: ['style', 'script', 'iframe', 'form', 'input', 'button', 'video', 'audio', 'source', 'svg', 'math', 'template'],
     FORBID_ATTR: ['style', 'srcset', 'id', 'name', 'class'] });
@@ -99,9 +101,10 @@ function clean(html, page) {
     } catch { a.removeAttribute('href'); }
   }
   for (const img of dom.querySelectorAll('img')) {
-    const alt = img.getAttribute('alt');
-    const label = document.createElement('span'); label.textContent = alt ? '[' + alt + ' · 原站插图]' : '[插图见原站]';
-    img.replaceWith(label);
+    const src = img.getAttribute('src');
+    if (src) { try { img.src = new URL(src, live(page)).href; } catch { } }
+    img.setAttribute('loading', 'lazy');
+    img.setAttribute('referrerpolicy', 'no-referrer');
   }
   return dom;
 }
@@ -134,7 +137,7 @@ function addPair(zhHTML, enNode) {
   cnLabel.className = enLabel.className = 'label';
   cnLabel.textContent = '中文 · 译文'; enLabel.textContent = 'English · 原文';
   cn.append(cnLabel); cn.insertAdjacentHTML('beforeend', zhHTML);
-  en.append(enLabel); en.appendChild(enNode ? enNode.cloneNode(true) : document.createTextNode('（无英文段落）'));
+  en.append(enLabel); en.appendChild(enNode ? enNode.cloneNode(true) : document.createTextNode('（本节无对应英文原文）'));
   row.append(cn, en); body.append(row);
   const heading = enNode && enNode.querySelector ? enNode.querySelector('h1,h2,h3,h4,h5,h6') : null;
   if (heading) {
@@ -154,6 +157,21 @@ function scrollToSection(which) {
   try { decoded = decodeURIComponent(which); } catch { }
   const el = decoded && document.getElementById('sec-' + decoded);
   if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
+}
+async function renderMermaid() {
+  if (!window.mermaid) return;
+  for (const el of body.querySelectorAll('[data-mermaid]')) {
+    if (el.dataset.rendered) continue;
+    const code = el.textContent;
+    if (!code.trim()) continue;
+    try {
+      const id = 'mmd-' + Math.random().toString(36).slice(2);
+      const { svg } = await window.mermaid.render(id, code);
+      el.innerHTML = svg;
+      el.dataset.rendered = '1';
+      el.classList.add('mermaid-rendered');
+    } catch { /* 渲染失败则保留源码文本 */ }
+  }
 }
 async function loadEN(id) {
   if (enCache.has(id)) return enCache.get(id);
@@ -179,7 +197,7 @@ async function load(id, jump = '') {
   body.replaceChildren();
   setMode(body.dataset.mode || 'zh');
   notice('正在读取…');
-  let zhSections = [{ zh: '<p>本页暂无中文译文，可点击段落查看英文原文。</p>' }];
+  let zhSections = [{ zh: '<p>本页中文译文未能加载，可点击段落查看英文原文。</p>' }];
   let zhTitle = page.title;
   try {
     const res = await fetch('./zh/' + id + '.json');
@@ -199,6 +217,7 @@ async function load(id, jump = '') {
   if (!pairs.length) { notice('没有可显示的正文，请打开原站。'); return; }
   scrollToSection(jump);
   notice('');
+  renderMermaid();
 }
 function navigate(id, jump = '') {
   history.pushState({}, '', ref(id, jump));
@@ -218,4 +237,5 @@ body.addEventListener('click', ev => {
 window.addEventListener('popstate', fromURL);
 const v = document.createElement('a'); v.href = 'https://github.com/JeffSteinbok/octo-docs/commit/' + sha; v.textContent = sha.slice(0, 8);
 $('#version').append('上游快照 ', v, ' · 同一版本对照');
+if (window.mermaid) window.mermaid.initialize({ startOnLoad: false, theme: 'default' });
 buildNav(); if (matchMedia('(max-width:810px)').matches) $('#toc').open = false; fromURL();

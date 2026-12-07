@@ -1,8 +1,17 @@
 {
   "title": "发布说明：2026 年 10 月",
   "sections": [
-    { "zh": "<h2>2026 年 10 月 26 – 31 日这一周</h2><ul><li><strong>经过身份验证的 MCP 访问。</strong> 其他助手可以使用 WorkOS OAuth 通过 MCP 连接到 Octo，并在其分配的范围内调用工具。<a href=\"https://octo.steinbok.net/mcp.html\" target=\"_blank\" rel=\"noopener noreferrer\">Octo MCP</a></li><li><strong>邮件和摄像头的决策门禁。</strong> 在日志试用之后，Octo 开始使用门禁来减少常规摄像头警报。Mail Notify Gate 也进入了仅日志评估，以便维护者将其提议决策与现有邮件规则比较。<a href=\"https://octo.steinbok.net/decision-models.html\" target=\"_blank\" rel=\"noopener noreferrer\">决策模型</a></li><li><strong>发布健康检查。</strong> 维护者可以声明系统变更的预期影响，然后比较前后快照以发现回归。<a href=\"https://octo.steinbok.net/healthcheck.html\" target=\"_blank\" rel=\"noopener noreferrer\">健康检查</a></li></ul>" },
-    { "zh": "<h2>2026 年 10 月 19 – 25 日这一周</h2><ul><li><strong>Octo 迁移到 macOS。</strong> 服务目录现在反映 macOS 设置，并指向使其工作的后台服务。<a href=\"https://octo.steinbok.net/services.html\" target=\"_blank\" rel=\"noopener noreferrer\">服务目录</a></li></ul>" },
-    { "zh": "<h2>2026 年 10 月 12 – 18 日这一周</h2><ul><li><strong>OpenClaw 和 Carapace 升级。</strong> Octo 迁移到 OpenClaw 2026.10.4 和 Carapace 插件 SDK 3。SDK 将结构化工具结果移至 <code>details</code>，开源 Microsoft 365 插件接管了 Outlook 邮件和日历访问。<a href=\"https://github.com/JeffSteinbok/carapace-plugin-sdk\" target=\"_blank\" rel=\"noopener noreferrer\">Carapace 插件 SDK</a> · <a href=\"https://github.com/JeffSteinbok/carapace-m365\" target=\"_blank\" rel=\"noopener noreferrer\">Carapace Microsoft 365</a></li><li><strong>Hassonic 控制。</strong> 专用 agent 处理 App 的家居控制请求。Hass Guard 限制其可使用的操作，并针对安全模型检查决策。<a href=\"https://octo.steinbok.net/hassonic.html\" target=\"_blank\" rel=\"noopener noreferrer\">Hassonic</a> · <a href=\"https://octo.steinbok.net/plugins/hass-guard.html\" target=\"_blank\" rel=\"noopener noreferrer\">Hass Guard</a></li><li><strong>弹性的定时作业。</strong> 日历刷新在来源失败时保留最后良好的快照，重复的作业失败触发警报。<a href=\"https://octo.steinbok.net/scheduled-tasks.html\" target=\"_blank\" rel=\"noopener noreferrer\">定时任务</a></li></ul><p><a href=\"../release-notes\" target=\"_blank\" rel=\"noopener noreferrer\">当前发布说明</a></p>" }
+    {
+      "zh": "<h2>发布说明：2026 年 10 月</h2>"
+    },
+    {
+      "zh": "<h2>2026 年 10 月 26 – 31 日这一周</h2><ul><li><strong>经过身份验证的 MCP 访问。</strong> 其他助手可以使用 WorkOS OAuth 通过 MCP 连接到 Octo，并在其分配的范围内调用工具。<a href=\"https://octo.steinbok.net/mcp.html\" target=\"_blank\" rel=\"noopener noreferrer\">Octo MCP</a></li><li><strong>邮件和摄像头的决策门禁。</strong> 在日志试用之后，Octo 开始使用门禁来减少常规摄像头警报。Mail Notify Gate 也进入了仅日志评估，以便维护者将其提议决策与现有邮件规则比较。<a href=\"https://octo.steinbok.net/decision-models.html\" target=\"_blank\" rel=\"noopener noreferrer\">决策模型</a></li><li><strong>发布健康检查。</strong> 维护者可以声明系统变更的预期影响，然后比较前后快照以发现回归。<a href=\"https://octo.steinbok.net/healthcheck.html\" target=\"_blank\" rel=\"noopener noreferrer\">健康检查</a></li></ul>"
+    },
+    {
+      "zh": "<h2>2026 年 10 月 19 – 25 日这一周</h2><ul><li><strong>Octo 迁移到 macOS。</strong> 服务目录现在反映 macOS 设置，并指向使其工作的后台服务。<a href=\"https://octo.steinbok.net/services.html\" target=\"_blank\" rel=\"noopener noreferrer\">服务目录</a></li></ul>"
+    },
+    {
+      "zh": "<h2>2026 年 10 月 12 – 18 日这一周</h2><ul><li><strong>OpenClaw 和 Carapace 升级。</strong> Octo 迁移到 OpenClaw 2026.10.4 和 Carapace 插件 SDK 3。SDK 将结构化工具结果移至 <code>details</code>，开源 Microsoft 365 插件接管了 Outlook 邮件和日历访问。<a href=\"https://github.com/JeffSteinbok/carapace-plugin-sdk\" target=\"_blank\" rel=\"noopener noreferrer\">Carapace 插件 SDK</a> · <a href=\"https://github.com/JeffSteinbok/carapace-m365\" target=\"_blank\" rel=\"noopener noreferrer\">Carapace Microsoft 365</a></li><li><strong>Hassonic 控制。</strong> 专用 agent 处理 App 的家居控制请求。Hass Guard 限制其可使用的操作，并针对安全模型检查决策。<a href=\"https://octo.steinbok.net/hassonic.html\" target=\"_blank\" rel=\"noopener noreferrer\">Hassonic</a> · <a href=\"https://octo.steinbok.net/plugins/hass-guard.html\" target=\"_blank\" rel=\"noopener noreferrer\">Hass Guard</a></li><li><strong>弹性的定时作业。</strong> 日历刷新在来源失败时保留最后良好的快照，重复的作业失败触发警报。<a href=\"https://octo.steinbok.net/scheduled-tasks.html\" target=\"_blank\" rel=\"noopener noreferrer\">定时任务</a></li></ul><p><a href=\"../release-notes\" target=\"_blank\" rel=\"noopener noreferrer\">当前发布说明</a></p>"
+    }
   ]
 }

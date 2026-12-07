@@ -1,13 +1,23 @@
 {
   "title": "关于这些文档",
   "sections": [
-    { "zh": "<p>本页解释 <a href=\"https://octo.steinbok.net\" target=\"_blank\" rel=\"noopener noreferrer\">octo.steinbok.net</a> 如何构建，从 <code>octo</code> 仓库的源代码到发布站点，以及如何为你自己的 OpenClaw 实例构建类似系统。</p>" },
-    { "zh": "<h2>概览</h2><p>Octo 的大部分公开文档是从仓库本身生成的（插件清单、agent 文件、配置、技能、定时任务、服务 README），而非手写。少数页面（包括本页）是 <code>octo</code> 仓库 <code>docs/</code> 文件夹中的手写 Markdown 文件，由同一条流水线发布。</p><p>流水线在以下情况运行：向 <code>main</code> 推送了站点构建所依赖的内容（文档、文档工具、插件、服务和 lib 文件夹、agent 指令和技能、顶级笔记、文档清单），每周一早上，以及手动触发。每周的运行会捕获配置和定时任务变更以及每日变化的内存计数，这些本身不会触发构建。每次运行：</p><ol><li><strong>提取</strong>——Python 脚本读取仓库，写入结构化 JSON（即 <em>bundle</em>）；</li><li><strong>脱敏</strong>——从 bundle 中剥离秘密和私有地址；</li><li><strong>渲染</strong>——确定性渲染器将 bundle 转为 Jekyll Markdown 页面；</li><li><strong>验证</strong>——扫描渲染后的页面，确保未泄露任何私有内容；</li><li><strong>发布</strong>——渲染后的站点移交给独立的 <code>octo-docs</code> 仓库，提交并通过 GitHub Pages 部署。</li></ol>" },
-    { "zh": "<p>独立的 Orca-Octo 变更日志自动化每周一太平洋时间上午 8 点运行，整理精选的公开发布说明。同一推送触发的流水线在发布说明源变更合并到 <code>main</code> 时发布这些说明。它还从同一批亮点生成公开的 <a href=\"https://octo.steinbok.net/release-notes.xml\" target=\"_blank\" rel=\"noopener noreferrer\">发布说明 Atom 源</a>。</p><p><strong>流水线中没有使用 LLM。</strong> 每一步都是确定性的、受版本控制并经过测试的。</p>" },
-    { "zh": "<h2>两个仓库</h2><p>系统 deliberately 划分为两个仓库：</p><table><thead><tr><th>仓库</th><th>用途</th></tr></thead><tbody><tr><td><code>JeffSteinbok/octo</code></td><td>事实来源：插件、配置、agent 和流水线代码</td></tr><tr><td><a href=\"https://github.com/JeffSteinbok/octo-docs\" target=\"_blank\" rel=\"noopener noreferrer\"><code>JeffSteinbok/octo-docs</code></a></td><td>在 octo.steinbok.net 托管发布的 Jekyll 站点</td></tr></tbody></table>" },
-    { "zh": "<p><code>octo</code> 生成文档；<code>octo-docs</code> 发布文档。这意味着：</p><ul><li><code>octo</code> 可以保持私有，而 <code>octo-docs</code> 是公开的；</li><li>渲染输出在上线前可审计；</li><li>文档仓库永远不包含原始源代码。</li></ul><p>交接使用 GitHub Actions <code>repository_dispatch</code> 事件。<code>octo</code> 将渲染后的站点作为 <code>docs-site</code> 产物上传，并向 <code>octo-docs</code> 发送 <code>docs-site-ready</code> 事件，<code>octo-docs</code> 下载产物、提交页面并部署站点。</p>" },
-    { "zh": "<h2>选择发布什么</h2><p>可见性清单选择哪些插件、服务、技能、定时任务、命令行工具、钩子和页面显示在站点上。条目可链接到上游文档，或在本地渲染页面。构建会拒绝未识别的清单字段和没有目标的外部文档条目。</p>" },
-    { "zh": "<h2>从源代码到站点</h2><p>提取器收集元数据，如插件工具 schema、服务描述、agent 摘要和精选发布说明。脱敏器从 bundle 中移除凭据、内部地址和私有仓库链接。渲染器将清理后的数据和选中的手写指南组合为 Jekyll Markdown。第二次扫描在渲染输出发布前进行检查。</p><p>发布流水线接收 Markdown 产物，替换生成的页面目录并提交刷新后的页面。GitHub Pages 随后部署站点。参见 <a href=\"https://github.com/JeffSteinbok/octo-docs/blob/main/.github/workflows/generate-docs.yml\" target=\"_blank\" rel=\"noopener noreferrer\">octo-docs 中的发布流水线</a>。</p>" },
-    { "zh": "<h2>自己构建一个</h2><ol><li>保存一份可以公开的条目清单，为每个条目提供有用的摘要和（如有）公开链接。</li><li>只提取你需要的元数据。为需要解释的发布说明和功能编写面向读者的笔记。</li><li>确定性地渲染页面，并检查输出是否包含敏感值和不可访问的链接。</li><li>通过单独的 Jekyll 仓库发布经过检查的 Markdown。GitHub 文档介绍了<a href=\"https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages\" target=\"_blank\" rel=\"noopener noreferrer\">基于产物的 Pages 发布</a>。</li></ol>" }
+    {
+      "zh": "<p>本页解释 <a href=\"https://octo.steinbok.net\" target=\"_blank\" rel=\"noopener noreferrer\">octo.steinbok.net</a> 如何构建，从 <code>octo</code> 仓库的源代码到发布站点，以及如何为你自己的 OpenClaw 实例构建类似系统。</p>"
+    },
+    {
+      "zh": "<h2>概览</h2><p>Octo 的大部分公开文档是从仓库本身生成的（插件清单、agent 文件、配置、技能、定时任务、服务 README），而非手写。少数页面（包括本页）是 <code>octo</code> 仓库 <code>docs/</code> 文件夹中的手写 Markdown 文件，由同一条流水线发布。</p><p>流水线在以下情况运行：向 <code>main</code> 推送了站点构建所依赖的内容（文档、文档工具、插件、服务和 lib 文件夹、agent 指令和技能、顶级笔记、文档清单），每周一早上，以及手动触发。每周的运行会捕获配置和定时任务变更以及每日变化的内存计数，这些本身不会触发构建。每次运行：</p><ol><li><strong>提取</strong>——Python 脚本读取仓库，写入结构化 JSON（即 <em>bundle</em>）；</li><li><strong>脱敏</strong>——从 bundle 中剥离秘密和私有地址；</li><li><strong>渲染</strong>——确定性渲染器将 bundle 转为 Jekyll Markdown 页面；</li><li><strong>验证</strong>——扫描渲染后的页面，确保未泄露任何私有内容；</li><li><strong>发布</strong>——渲染后的站点移交给独立的 <code>octo-docs</code> 仓库，提交并通过 GitHub Pages 部署。</li></ol><p>独立的 Orca-Octo 变更日志自动化每周一太平洋时间上午 8 点运行，整理精选的公开发布说明。同一推送触发的流水线在发布说明源变更合并到 <code>main</code> 时发布这些说明。它还从同一批亮点生成公开的 <a href=\"https://octo.steinbok.net/release-notes.xml\" target=\"_blank\" rel=\"noopener noreferrer\">发布说明 Atom 源</a>。</p><p><strong>流水线中没有使用 LLM。</strong> 每一步都是确定性的、受版本控制并经过测试的。</p>"
+    },
+    {
+      "zh": "<h2>两个仓库</h2><p>系统 deliberately 划分为两个仓库：</p><table><thead><tr><th>仓库</th><th>用途</th></tr></thead><tbody><tr><td><code>JeffSteinbok/octo</code></td><td>事实来源：插件、配置、agent 和流水线代码</td></tr><tr><td><a href=\"https://github.com/JeffSteinbok/octo-docs\" target=\"_blank\" rel=\"noopener noreferrer\"><code>JeffSteinbok/octo-docs</code></a></td><td>在 octo.steinbok.net 托管发布的 Jekyll 站点</td></tr></tbody></table><p><code>octo</code> 生成文档；<code>octo-docs</code> 发布文档。这意味着：</p><ul><li><code>octo</code> 可以保持私有，而 <code>octo-docs</code> 是公开的；</li><li>渲染输出在上线前可审计；</li><li>文档仓库永远不包含原始源代码。</li></ul><p>交接使用 GitHub Actions <code>repository_dispatch</code> 事件。<code>octo</code> 将渲染后的站点作为 <code>docs-site</code> 产物上传，并向 <code>octo-docs</code> 发送 <code>docs-site-ready</code> 事件，<code>octo-docs</code> 下载产物、提交页面并部署站点。</p>"
+    },
+    {
+      "zh": "<h2>选择发布什么</h2><p>可见性清单选择哪些插件、服务、技能、定时任务、命令行工具、钩子和页面显示在站点上。条目可链接到上游文档，或在本地渲染页面。构建会拒绝未识别的清单字段和没有目标的外部文档条目。</p>"
+    },
+    {
+      "zh": "<h2>从源代码到站点</h2><p>提取器收集元数据，如插件工具 schema、服务描述、agent 摘要和精选发布说明。脱敏器从 bundle 中移除凭据、内部地址和私有仓库链接。渲染器将清理后的数据和选中的手写指南组合为 Jekyll Markdown。第二次扫描在渲染输出发布前进行检查。</p><p>发布流水线接收 Markdown 产物，替换生成的页面目录并提交刷新后的页面。GitHub Pages 随后部署站点。参见 <a href=\"https://github.com/JeffSteinbok/octo-docs/blob/main/.github/workflows/generate-docs.yml\" target=\"_blank\" rel=\"noopener noreferrer\">octo-docs 中的发布流水线</a>。</p>"
+    },
+    {
+      "zh": "<h2>自己构建一个</h2><ol><li>保存一份可以公开的条目清单，为每个条目提供有用的摘要和（如有）公开链接。</li><li>只提取你需要的元数据。为需要解释的发布说明和功能编写面向读者的笔记。</li><li>确定性地渲染页面，并检查输出是否包含敏感值和不可访问的链接。</li><li>通过单独的 Jekyll 仓库发布经过检查的 Markdown。GitHub 文档介绍了<a href=\"https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages\" target=\"_blank\" rel=\"noopener noreferrer\">基于产物的 Pages 发布</a>。</li></ol>"
+    }
   ]
 }

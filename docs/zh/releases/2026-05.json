@@ -1,7 +1,14 @@
 {
   "title": "发布说明：2026 年 5 月",
   "sections": [
-    { "zh": "<h2>2026 年 5 月 4 – 10 日这一周</h2><ul><li><strong>从邮件跟踪包裹。</strong> 邮件操作可以从电子邮件注册货运。跟踪插件包含 USPS、FedEx 和 UPS 查询，并允许外部提供方覆盖默认设置。<a href=\"https://octo.steinbok.net/services/fastmail-sse.html\" target=\"_blank\" rel=\"noopener noreferrer\">Fastmail SSE</a> · <a href=\"https://github.com/JeffSteinbok/openclaw-hub\" target=\"_blank\" rel=\"noopener noreferrer\">OpenClaw Hub</a></li><li><strong>生成的插件 CLI。</strong> 插件作者可以从插件元数据生成命令行工具。Octo 用它们运行定时日历刷新而无需模型调用。<a href=\"https://octo.steinbok.net/clis.html\" target=\"_blank\" rel=\"noopener noreferrer\">命令行工具</a></li><li><strong>HTML 转 PDF 插件。</strong> OpenClaw Hub 添加了 PDF 渲染作为 agent 工具。<a href=\"https://github.com/JeffSteinbok/openclaw-hub\" target=\"_blank\" rel=\"noopener noreferrer\">OpenClaw Hub</a></li></ul>" },
-    { "zh": "<h2>2026 年 5 月 1 – 3 日这一周</h2><ul><li><strong>TypeScript 上的 OpenClaw Hub。</strong> OpenClaw Hub 将其共享库、插件和 Fastmail SSE 服务迁移到 TypeScript，并为迁移的包添加了自动化测试。<a href=\"https://github.com/JeffSteinbok/openclaw-hub\" target=\"_blank\" rel=\"noopener noreferrer\">OpenClaw Hub</a></li><li><strong>新集成。</strong> OpenClaw Hub 添加了 Withings、Glances 和餐厅搜索。<a href=\"https://octo.steinbok.net/plugins.html\" target=\"_blank\" rel=\"noopener noreferrer\">插件目录</a></li></ul><p><a href=\"../release-notes\" target=\"_blank\" rel=\"noopener noreferrer\">当前发布说明</a></p>" }
+    {
+      "zh": "<h2>发布说明：2026 年 5 月</h2>"
+    },
+    {
+      "zh": "<h2>2026 年 5 月 4 – 10 日这一周</h2><ul><li><strong>从邮件跟踪包裹。</strong> 邮件操作可以从电子邮件注册货运。跟踪插件包含 USPS、FedEx 和 UPS 查询，并允许外部提供方覆盖默认设置。<a href=\"https://octo.steinbok.net/services/fastmail-sse.html\" target=\"_blank\" rel=\"noopener noreferrer\">Fastmail SSE</a> · <a href=\"https://github.com/JeffSteinbok/openclaw-hub\" target=\"_blank\" rel=\"noopener noreferrer\">OpenClaw Hub</a></li><li><strong>生成的插件 CLI。</strong> 插件作者可以从插件元数据生成命令行工具。Octo 用它们运行定时日历刷新而无需模型调用。<a href=\"https://octo.steinbok.net/clis.html\" target=\"_blank\" rel=\"noopener noreferrer\">命令行工具</a></li><li><strong>HTML 转 PDF 插件。</strong> OpenClaw Hub 添加了 PDF 渲染作为 agent 工具。<a href=\"https://github.com/JeffSteinbok/openclaw-hub\" target=\"_blank\" rel=\"noopener noreferrer\">OpenClaw Hub</a></li></ul>"
+    },
+    {
+      "zh": "<h2>2026 年 5 月 1 – 3 日这一周</h2><ul><li><strong>TypeScript 上的 OpenClaw Hub。</strong> OpenClaw Hub 将其共享库、插件和 Fastmail SSE 服务迁移到 TypeScript，并为迁移的包添加了自动化测试。<a href=\"https://github.com/JeffSteinbok/openclaw-hub\" target=\"_blank\" rel=\"noopener noreferrer\">OpenClaw Hub</a></li><li><strong>新集成。</strong> OpenClaw Hub 添加了 Withings、Glances 和餐厅搜索。<a href=\"https://octo.steinbok.net/plugins.html\" target=\"_blank\" rel=\"noopener noreferrer\">插件目录</a></li></ul><p><a href=\"../release-notes\" target=\"_blank\" rel=\"noopener noreferrer\">当前发布说明</a></p>"
+    }
   ]
 }

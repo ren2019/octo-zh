@@ -1,8 +1,17 @@
 {
   "title": "发布说明：2026 年 4 月",
   "sections": [
-    { "zh": "<h2>2026 年 4 月 27 – 30 日这一周</h2><ul><li><strong>插件发现。</strong> Octo 的文档目录可以发现已启用的插件，并将可复用的集成链接到提供它们的公开源代码。<a href=\"https://octo.steinbok.net/plugins.html\" target=\"_blank\" rel=\"noopener noreferrer\">插件目录</a> · <a href=\"https://github.com/JeffSteinbok/openclaw-hub\" target=\"_blank\" rel=\"noopener noreferrer\">OpenClaw Hub</a></li></ul>" },
-    { "zh": "<h2>2026 年 4 月 13 – 19 日这一周</h2><ul><li><strong>自包含的集成包。</strong> 导出器将插件和服务与其共享依赖打包以供分发。<a href=\"https://github.com/JeffSteinbok/openclaw-hub\" target=\"_blank\" rel=\"noopener noreferrer\">OpenClaw Hub</a></li></ul>" },
-    { "zh": "<h2>2026 年 4 月 6 – 12 日这一周</h2><ul><li><strong>USPS Informed Delivery 规则。</strong> 共享邮件运行时现在能识别 USPS 投递通知，并通过可配置规则路由它们。<a href=\"https://octo.steinbok.net/services/fastmail-sse.html\" target=\"_blank\" rel=\"noopener noreferrer\">Fastmail SSE</a></li><li><strong>更丰富的日历数据。</strong> Octo 扩展了 agent 可用的 Outlook 事件细节，并加快了定时日历刷新。<a href=\"https://octo.steinbok.net/agents-channels.html\" target=\"_blank\" rel=\"noopener noreferrer\">智能体与频道</a></li></ul><p><a href=\"../release-notes\" target=\"_blank\" rel=\"noopener noreferrer\">当前发布说明</a></p>" }
+    {
+      "zh": "<h2>发布说明：2026 年 4 月</h2>"
+    },
+    {
+      "zh": "<h2>2026 年 4 月 27 – 30 日这一周</h2><ul><li><strong>插件发现。</strong> Octo 的文档目录可以发现已启用的插件，并将可复用的集成链接到提供它们的公开源代码。<a href=\"https://octo.steinbok.net/plugins.html\" target=\"_blank\" rel=\"noopener noreferrer\">插件目录</a> · <a href=\"https://github.com/JeffSteinbok/openclaw-hub\" target=\"_blank\" rel=\"noopener noreferrer\">OpenClaw Hub</a></li></ul>"
+    },
+    {
+      "zh": "<h2>2026 年 4 月 13 – 19 日这一周</h2><ul><li><strong>自包含的集成包。</strong> 导出器将插件和服务与其共享依赖打包以供分发。<a href=\"https://github.com/JeffSteinbok/openclaw-hub\" target=\"_blank\" rel=\"noopener noreferrer\">OpenClaw Hub</a></li></ul>"
+    },
+    {
+      "zh": "<h2>2026 年 4 月 6 – 12 日这一周</h2><ul><li><strong>USPS Informed Delivery 规则。</strong> 共享邮件运行时现在能识别 USPS 投递通知，并通过可配置规则路由它们。<a href=\"https://octo.steinbok.net/services/fastmail-sse.html\" target=\"_blank\" rel=\"noopener noreferrer\">Fastmail SSE</a></li><li><strong>更丰富的日历数据。</strong> Octo 扩展了 agent 可用的 Outlook 事件细节，并加快了定时日历刷新。<a href=\"https://octo.steinbok.net/agents-channels.html\" target=\"_blank\" rel=\"noopener noreferrer\">智能体与频道</a></li></ul><p><a href=\"../release-notes\" target=\"_blank\" rel=\"noopener noreferrer\">当前发布说明</a></p>"
+    }
   ]
 }
